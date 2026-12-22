@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Containers</h1><div class="actions"><a class="button ghost" href="{{.D.Export}}">Export CSV</a>{{if can $ "operator"}}<a class="button" href="/containers/new">Receive</a>{{end}}</div></div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Q}}" placeholder="Code, chemical, CAS, lot, owner" aria-label="Search"><select name="location" aria-label="Location"><option value="">All locations</option>{{$l := .D.Location}}{{range .D.Places}}<option value="{{.Value}}"{{if eq .Value $l}} selected{{end}}>{{.Label}}</option>{{end}}</select><select name="state" aria-label="State"><option value="">In stock</option>{{$s := .D.State}}{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $s}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Show</button></form>
+{{template "stock" .D.Rows}}{{pager .D.Pager}}
+{{end}}

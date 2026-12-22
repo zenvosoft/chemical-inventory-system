@@ -1,0 +1,25 @@
+{{define "content"}}
+<div class="page-head"><h1>Dashboard</h1><form method="get" action="/scan" class="inline"><input type="search" name="code" placeholder="Scan a container" aria-label="Container code" autofocus><button type="submit">Open</button></form></div>
+{{if not .D.Ready}}<p class="alert">Start here: add hazard classes and storage groups under Storage rules, then locations and limits. Then import the chemicals and containers you have.</p>{{end}}
+{{template "clashes" .D.Clashes}}
+{{range .D.Banned}}<p class="alert bad"><a href="/chemicals/{{.Chemical.ID}}">{{.Chemical.Name}}</a> is banned, but still in stock. Containers: {{.Containers}}.</p>{{end}}
+<div class="stats">
+<div class="stat"><strong>{{.D.Containers}}</strong><span>Containers in stock</span></div>
+<div class="stat"><strong>{{num .D.Kg}}</strong><span>Total amount, kg</span></div>
+<div class="stat{{if .D.Expired}} bad{{end}}"><strong>{{len .D.Expired}}</strong><span>Expired</span></div>
+<div class="stat{{if .D.Missing}} bad{{end}}"><strong>{{len .D.Missing}}</strong><span>Not found in a count</span></div>
+<div class="stat{{if .D.Requests}} warn{{end}}"><strong>{{len .D.Requests}}</strong><span>Requests to decide</span></div>
+<div class="stat"><strong>{{.D.Empties}}</strong><span>Empty, not disposed of</span></div>
+</div>
+{{if or .D.Limits .D.Sums}}<h2>Limits close or exceeded</h2>
+{{range .D.Sums}}<p class="alert{{if .Over}} bad{{end}}">Counted together: {{.Name}}, {{.Where}}: {{pct .Share}} of the allowed amount.</p>{{end}}
+{{if .D.Limits}}{{template "limittable" .D.Limits}}{{end}}{{end}}
+{{if .D.Requests}}<h2>Requests</h2><div class="table-wrap"><table><thead><tr><th>Chemical</th><th>Purpose</th><th>Asked by</th></tr></thead><tbody>{{range .D.Requests}}<tr><td><a href="/chemicals/{{.Chemical.ID}}">{{.Chemical.Name}}</a></td><td>{{.Chemical.Purpose}}</td><td>{{.Chemical.AskedBy}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{if .D.Missing}}<h2>Not found in a count</h2>{{template "stock" .D.Missing}}{{end}}
+<h2>Expired</h2>{{template "stock" .D.Expired}}
+{{if .D.Soon}}<h2>Ends soon</h2>{{template "stock" .D.Soon}}{{end}}
+<div class="grid two">
+<section class="card"><h2>Below the reorder level</h2>{{range .D.Low}}<p><a href="/chemicals/{{.Chemical.ID}}">{{.Chemical.Name}}</a>: {{.N .Kg}} kg, level {{.N .Chemical.Reorder}} kg</p>{{else}}<p class="empty">Nothing to order.</p>{{end}}</section>
+<section class="card"><h2>Old safety data sheets</h2>{{range .D.OldSheets}}<p><a href="/chemicals/{{.Chemical.ID}}">{{.Chemical.Name}}</a>: {{date .Chemical.SheetDate}}</p>{{else}}<p class="empty">All are recent enough.</p>{{end}}</section>
+</div>
+{{end}}

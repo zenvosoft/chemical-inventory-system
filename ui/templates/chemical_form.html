@@ -1,0 +1,29 @@
+{{define "content"}}
+<h1>{{$.Title}}</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">
+{{input .D.F "name" "Name on the label" "text" "required" "maxlength=150"}}
+{{input .D.F "cas" "CAS number (empty for mixtures)" "text" "maxlength=12"}}
+{{input .D.F "supplier" "Supplier" "text" "maxlength=100"}}
+{{choose .D.F "state" "State" (index .D.Options "states") "required"}}
+{{input .D.F "density" "Density kg/L (needed for liquids)" "number" "min=0" "step=any"}}
+{{input .D.F "un" "UN number" "text" "maxlength=10"}}
+</div>
+{{input .D.F "purpose" "What is it for?" "text" "required" "maxlength=500"}}
+<h2>Classification</h2>
+<div class="ticks">{{range .D.Hazards}}{{checkbox $.D.F (printf "h_%d" .ID) .Name}}{{else}}<p class="hint">No hazard classes yet. A chemical manager adds them under Storage rules.</p>{{end}}</div>
+<div class="form-grid">
+{{choose .D.F "signal" "Signal word" (index .D.Options "signals")}}
+{{input .D.F "statements" "Hazard statements, for example H225 H319" "text" "maxlength=300"}}
+{{choose .D.F "group_id" "Storage group (needed for approval)" (index .D.Options "groups")}}
+</div>
+<h2>Safety data sheet and stock</h2>
+<div class="form-grid">
+{{input .D.F "sheet_date" "Date of the sheet (needed for approval)" "date"}}
+{{input .D.F "sheet_link" "Link to the sheet" "url" "maxlength=500"}}
+{{input .D.F "open_days" "Usable days after opening (empty: no limit)" "number" "min=0" "max=3650"}}
+{{input .D.F "reorder" "Reorder below (kg)" "number" "min=0" "step=any"}}
+</div>
+<p class="hint">Take every value from the safety data sheet of your supplier.</p>
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

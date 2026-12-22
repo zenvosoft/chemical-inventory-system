@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>{{if .D.New}}Add{{else}}Edit{{end}} location</h1>
+<form method="post" class="card narrow left">{{csrf $}}{{formerror .D.F}}
+{{input .D.F "code" "Code" "text" "required" "maxlength=30"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}
+{{choose .D.F "parent_id" "Inside" (index .D.Options "places")}}
+{{checkbox .D.F "room" "This is a room or fire compartment: rules for rooms apply inside"}}{{checkbox .D.F "storage" "Containers may stand here"}}{{checkbox .D.F "active" "Active"}}
+<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form>
+{{end}}

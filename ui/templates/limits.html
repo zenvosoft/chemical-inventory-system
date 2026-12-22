@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Limits</h1>{{if can $ "supervisor"}}<a class="button" href="/limits/new">Add limit</a>{{end}}</div>
+{{template "clashes" .D.Clashes}}
+{{template "limittable" .D.Rows}}
+{{if .D.Sums}}<h2>Counted together</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Where</th><th>Sum of the shares</th><th></th></tr></thead><tbody>{{range .D.Sums}}<tr><td>{{.Name}}</td><td>{{.Where}}</td><td>{{template "usage" .}}</td><td>{{if .Over}}{{badge "bad" "Over the limit"}}{{end}}</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Sum of the shares = amount 1 ÷ limit 1 + amount 2 ÷ limit 2 and so on. It must stay at 100% or below.</p>{{end}}
+{{if can $ "supervisor"}}<h2>Change limits</h2><div class="table-wrap"><table><thead><tr><th>Limit</th><th class="num">Allowed</th><th></th></tr></thead><tbody>{{range .D.Rows}}<tr><td><a class="wrap" href="/limits/{{.Limit.ID}}/edit">{{.Name}}</a></td><td class="num">{{.N .Limit.Max}} {{.Limit.Unit}}</td><td><form method="post" action="/limits/{{.Limit.ID}}/delete" data-confirm="Delete this limit?">{{csrf $}}<button type="submit" class="ghost small">Delete</button></form></td></tr>{{else}}<tr><td colspan="3" class="empty">No limits.</td></tr>{{end}}</tbody></table></div>{{end}}
+{{end}}

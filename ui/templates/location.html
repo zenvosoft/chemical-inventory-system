@@ -1,0 +1,9 @@
+{{define "content"}}
+{{$l := .D.Location}}
+<div class="page-head"><h1>{{$l.Code}} {{$l.Name}}</h1><div class="actions"><a class="button ghost" href="/emergency?location={{$l.ID}}">Emergency list</a>{{if can $ "supervisor"}}<a class="button ghost" href="/limits/new?location={{$l.ID}}">Add limit</a><a class="button ghost" href="/locations/new?parent={{$l.ID}}">Add inside</a><a class="button ghost" href="/locations/{{$l.ID}}/edit">Edit</a>{{end}}</div></div>
+<p>{{.D.Path}}{{if .D.Room}}. Room: {{.D.Room}}{{end}}</p>
+<h2>Limits here</h2>{{template "limittable" .D.Limits}}
+<h2>Containers</h2>{{template "stock" .D.Stock}}
+{{if .D.Inside}}<h2>Inside</h2><div class="table-wrap"><table><thead><tr><th>Location</th><th class="num">Containers</th><th class="num">Amount</th></tr></thead><tbody>{{range .D.Inside}}<tr><td><a href="/locations/{{.Location.ID}}">{{.Path}}</a> {{.Location.Name}}</td><td class="num">{{.Total}}</td><td class="num">{{.N .Kg}} kg</td></tr>{{end}}</tbody></table></div>{{end}}
+<h2>History</h2>{{template "history" .D.History}}
+{{end}}

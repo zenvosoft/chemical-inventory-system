@@ -1,0 +1,11 @@
+{{define "content"}}
+<h1>Where to store</h1>
+<form method="get" class="card">{{formerror .D.F}}<div class="form-grid">{{choose .D.F "chemical" "Chemical" .D.Chemicals "required"}}{{input .D.F "qty" "Quantity" "number" "required" "min=0" "step=any"}}{{choose .D.F "unit" "Unit" .D.Units "required"}}</div><button type="submit">Check all places</button></form>
+{{if .D.Asked}}{{$q := .D.F.Get "qty"}}{{$u := .D.F.Get "unit"}}{{$c := .D.Fit.Chemical}}
+{{if ne $c.Status "approved"}}<p class="alert">{{$c.Name}} is not approved. It cannot be received yet.</p>{{end}}
+<h2>Fits: {{len .D.Fit.Good}}</h2>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>Name</th><th></th></tr></thead><tbody>{{range .D.Fit.Good}}<tr><td><a href="/locations/{{.Location.ID}}">{{.Path}}</a></td><td>{{.Location.Name}}{{if .Has}} {{badge "info" "Already there"}}{{end}}</td><td>{{if and (eq $c.Status "approved") (can $ "operator")}}<a href="/containers/new?chemical={{$c.ID}}&amp;qty={{$q}}&amp;unit={{$u}}&amp;location={{.Location.ID}}">Receive here</a>{{end}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No place fits this quantity.</td></tr>{{end}}</tbody></table></div>
+<h2>Refused: {{len .D.Fit.Bad}}</h2>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th>Name</th><th>Reason</th></tr></thead><tbody>{{range .D.Fit.Bad}}<tr><td><a href="/locations/{{.Location.ID}}">{{.Path}}</a></td><td>{{.Location.Name}}</td><td>{{range .Problems}}{{.}}<br>{{end}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No place is refused.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Only the limits and separation rules in this program are checked.</p>{{end}}
+{{end}}

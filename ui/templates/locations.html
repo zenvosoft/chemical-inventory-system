@@ -1,0 +1,4 @@
+{{define "content"}}
+<div class="page-head"><h1>Locations</h1>{{if can $ "supervisor"}}<a class="button" href="/locations/new">Add location</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Location</th><th>Kind</th><th class="num">Containers</th><th class="num">Amount</th><th>State</th></tr></thead><tbody>{{range .D}}<tr><td>{{.Indent}}<a href="/locations/{{.Location.ID}}">{{.Location.Code}}</a> {{.Location.Name}}</td><td>{{if .Location.Room}}room{{if .Location.Storage}}, {{end}}{{end}}{{if .Location.Storage}}storage place{{end}}</td><td class="num">{{.Total}}</td><td class="num">{{.N .Kg}} kg</td><td>{{template "onoff" .Location.Active}}</td></tr>{{else}}<tr><td colspan="5" class="empty">No locations yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

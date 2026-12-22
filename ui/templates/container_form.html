@@ -1,0 +1,18 @@
+{{define "content"}}
+<h1>Receive containers</h1>
+<form method="post" class="card">{{csrf $}}{{formerror .D.F}}
+{{choose .D.F "chemical_id" "Chemical (approved ones only)" (index .D.Options "chemicals") "required"}}
+<div class="form-grid">
+{{input .D.F "number" "Number of equal containers" "number" "required" "min=1" "max=100"}}
+{{input .D.F "qty" "Content of each" "number" "required" "min=0" "step=any"}}
+{{choose .D.F "unit" "Unit" (index .D.Options "units") "required"}}
+{{input .D.F "lot" "Lot" "text" "maxlength=60"}}
+{{input .D.F "received_on" "Received on" "date" "required"}}
+{{input .D.F "expires_on" "Expires on" "date"}}
+{{input .D.F "owner" "Owner or group" "text" "maxlength=80"}}
+{{input .D.F "code" "Own code (one container only)" "text" "maxlength=30"}}
+</div>
+{{choose .D.F "location_id" "Storage place" (index .D.Options "places") "required"}}
+{{if can $ "supervisor"}}{{input .D.F "exception" "Exception: reason to store it although a rule is broken" "text" "maxlength=300"}}{{end}}
+<div class="actions"><button type="submit">Receive</button><a class="button ghost" href="{{.D.Back}}">Cancel</a><a href="/check">Where does it fit?</a></div></form>
+{{end}}

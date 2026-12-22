@@ -1,0 +1,8 @@
+{{define "content"}}
+{{$c := .D.Count}}{{$open := eq $c.Status "open"}}
+<div class="page-head"><h1>Count of {{.D.Path}}</h1>{{if $open}}<div class="actions"><form method="post" action="/counts/{{$c.ID}}/finish" data-confirm="Finish the count? Containers that were not scanned are marked as missing.">{{csrf $}}<button type="submit">Finish</button></form><form method="post" action="/counts/{{$c.ID}}/cancel" data-confirm="Cancel this count?">{{csrf $}}<button type="submit" class="ghost">Cancel count</button></form></div>{{end}}</div>
+{{if $open}}<form method="post" action="/counts/{{$c.ID}}/scan" class="card">{{csrf $}}<div class="form-grid">{{choose .D.F "place_id" "You are at" .D.Options "required"}}{{input .D.F "code" "Scan a container" "text" "required" "maxlength=30" "autofocus" "autocomplete=off"}}</div><button type="submit">Count</button></form>
+<h2>Still to find: {{len .D.Open}}</h2>{{template "stock" .D.Open}}
+{{else}}<div class="stats"><div class="stat"><strong>{{$c.Expected}}</strong><span>Expected</span></div><div class="stat"><strong>{{$c.Found}}</strong><span>Found</span></div><div class="stat{{if $c.Missing}} bad{{end}}"><strong>{{$c.Missing}}</strong><span>Missing</span></div><div class="stat{{if $c.Misplaced}} warn{{end}}"><strong>{{$c.Misplaced}}</strong><span>In a wrong place</span></div></div>{{end}}
+<h2>Counted: {{len .D.Seen}}</h2>{{template "stock" .D.Seen}}
+{{end}}

@@ -1,0 +1,15 @@
+{{define "content"}}
+<h1>Import</h1>
+<form method="post" class="card" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+{{choose .D.F "kind" "What to import" (index .D.Options "kinds") "required"}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,text/csv,text/plain"></div>
+{{textarea .D.F "data" "Or paste the lines, with the header line"}}
+{{input .D.F "exception" "Exception: reason to accept stock that breaks a rule today" "text" "maxlength=300"}}
+<button type="submit">Import</button></form>
+<section class="card"><h2>File format</h2>
+<p>The first line names the columns. Separator: comma, semicolon or tab. Dates look like 2026-01-31, decimals use a point. If one line is wrong, nothing is imported.</p>
+<dl class="facts">
+<dt>Chemicals</dt><dd><code>name,cas,supplier,state,density,group,hazards,signal,statements,un,sheet_date,sheet_link</code><br><span class="hint">Imported chemicals are approved. name, state, group and sheet_date are required, and density for liquids. hazards takes class codes with a space between them.</span></dd>
+<dt>Containers</dt><dd><code>chemical,qty,unit,location,code,lot,owner,received_on,expires_on</code><br><span class="hint">The first four are required. chemical is the name or CAS number, location is the code. Without a code, the program gives a number.</span></dd>
+</dl></section>
+{{end}}

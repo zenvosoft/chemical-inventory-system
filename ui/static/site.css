@@ -1,0 +1,44 @@
+/* Styles specific to the chemical inventory. */
+.steps{list-style:none;counter-reset:s;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:1000px;margin:0 auto 4rem;padding:0}
+.steps li{counter-increment:s;background:#fff;border-top:4px solid var(--accent);padding:1rem}
+.steps strong{display:block;font-size:1.15rem}
+.steps strong::before{content:counter(s) ". "}
+.page-head h2{margin:0}
+.page-head .inline{flex-wrap:nowrap}
+.stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.alert{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.alert.bad{background:var(--bad-bg);color:var(--bad)}
+.alert a{color:inherit;font-weight:700}
+.hz{display:inline-block;border:1.5px solid #b91c1c;border-radius:4px;padding:0 .45rem;font-size:.84rem;font-weight:600;line-height:1.55;margin:.1rem 0;background:#fff}
+.danger-word{color:#b91c1c}
+.warning-word{color:#92400e}
+.usage{display:flex;gap:.6rem;align-items:center;min-width:170px}
+.usage .track{flex:1;height:12px;border-radius:4px;background:#e2e8f0;overflow:hidden}
+.usage .track span{display:block;height:100%;background:var(--accent)}
+.usage .track .warn{background:#d97706}
+.usage .track .over{background:#b91c1c}
+.usage b{min-width:3.4rem;text-align:right;font-variant-numeric:tabular-nums}
+.mini{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.4rem 0}
+.mini>b{min-width:5rem}
+.mini input{width:11rem;padding:.35rem .5rem}
+.mini input[type=number]{width:8rem}
+.mini input[type=date]{width:11rem}
+.mini input.wide{flex:1 1 15rem;width:auto}
+.mini select{width:auto;max-width:100%;padding:.35rem .5rem}
+.mini button,button.small{padding:.35rem .75rem}
+.tasks form+form{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.6rem}
+.ticks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.25rem 1rem;margin-bottom:1rem}
+.ticks .check{margin:0}
+td a:not(.wrap),td.num,.nowrap{white-space:nowrap}
+.filters{align-items:flex-end}
+.filters .field{margin:0}
+.filters input[type=search]{min-width:280px}
+.filters select{max-width:320px}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.75rem}
+.label{background:#fff;border:1px solid #64748b;border-radius:4px;padding:.7rem .8rem;display:grid;gap:.1rem;font-size:.9rem;break-inside:avoid}
+.label strong{font-size:1.1rem}
+.label .code{font-size:1.1rem;letter-spacing:.12em;text-align:center}
+.barcode svg{display:block;width:100%;height:46px}
+.area{break-inside:avoid;margin-bottom:1.5rem}
+@media (max-width:600px){dl.facts{grid-template-columns:1fr;gap:.1rem}dl.facts dd{margin-bottom:.5rem}.mini>b{flex-basis:100%}}
+@media print{.no-print{display:none!important}}

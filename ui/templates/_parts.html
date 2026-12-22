@@ -1,0 +1,34 @@
+{{define "chemstate"}}{{if eq . "approved"}}{{badge "good" "Approved"}}{{else if eq . "requested"}}{{badge "info" "Requested"}}{{else if eq . "banned"}}{{badge "bad" "Banned"}}{{else}}{{badge "muted" "Refused"}}{{end}}{{end}}
+
+{{define "onoff"}}{{if .}}{{badge "good" "Active"}}{{else}}{{badge "muted" "Not active"}}{{end}}{{end}}
+
+{{define "signal"}}{{if eq . "danger"}}<strong class="danger-word">DANGER</strong>{{else if eq . "warning"}}<strong class="warning-word">WARNING</strong>{{end}}{{end}}
+
+{{define "hazards"}}{{range .}}<span class="hz">{{.Name}}</span> {{end}}{{end}}
+
+{{define "history"}}
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "stock"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Container</th><th>Chemical</th><th class="num">Content</th><th>Place</th><th>Use until</th><th>Owner</th><th>State</th></tr></thead>
+<tbody>{{range .}}<tr><td><a href="/containers/{{.Container.ID}}">{{.Container.Code}}</a></td><td>{{.Chemical.Name}}{{if .Container.Lot}} <span class="hint">lot {{.Container.Lot}}</span>{{end}}</td><td class="num">{{.N .Container.Qty}} of {{.N .Container.Full}} {{.Container.Unit}}</td><td>{{.Path}}</td><td>{{date .End}}</td><td>{{.Container.Owner}}</td><td>{{template "constate" .}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No containers.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "constate"}}{{if eq .Container.Status "stock"}}{{if not .Container.MissingAt.IsZero}}{{badge "bad" "Missing"}} {{end}}{{if .Ended}}{{badge "bad" "Expired"}}{{else if .Soon}}{{badge "warn" "Ends soon"}}{{else if .Container.MissingAt.IsZero}}{{badge "good" "In stock"}}{{end}}{{else if eq .Container.Status "empty"}}{{badge "info" "Empty"}}{{else if eq .Container.Status "lost"}}{{badge "bad" "Written off"}}{{else}}{{badge "muted" "Disposed"}}{{end}}{{end}}
+
+{{define "usage"}}<div class="usage"><span class="track"><span class="{{if .Over}}over{{else if .Warn}}warn{{end}}" style="width:{{if gt .Share 100.0}}100{{else}}{{printf "%.1f" .Share}}{{end}}%"></span></span><b>{{pct .Share}}</b></div>{{end}}
+
+{{define "limittable"}}
+<div class="table-wrap"><table>
+<thead><tr><th>Limit for</th><th class="num">Now</th><th class="num">Allowed</th><th>Used</th><th>Source</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{.Name}}{{if .Limit.Together}} <span class="hint">counted together: {{.Limit.Together}}</span>{{end}}{{if .Guessed}}<br><span class="hint">Includes solids without a density, counted as 1 L per kg.</span>{{end}}</td><td class="num">{{.N .Used}} {{.Limit.Unit}}</td><td class="num">{{.N .Limit.Max}} {{.Limit.Unit}}</td><td>{{template "usage" .}}</td><td>{{.Limit.Basis}}{{if .Over}} {{badge "bad" "Over the limit"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No limits.</td></tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{define "clashes"}}{{range .}}<p class="alert bad"><a href="/locations/{{.Place.ID}}">{{.Where}}</a>: {{.A}} and {{.B}} must be kept apart ({{.Basis}}).</p>{{end}}{{end}}

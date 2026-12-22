@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head no-print"><h1>Labels</h1><div class="actions"><button type="button" data-print>Print</button><a class="button ghost" href="/containers">Containers</a></div></div>
+<p class="hint no-print">Inventory labels. They do not replace the hazard label of the supplier.</p>
+<div class="labels">{{range .D}}<div class="label"><strong>{{.Chemical.Name}}</strong>{{if .Bars}}<div class="barcode">{{.Bars}}</div>{{end}}<b class="code">{{.Container.Code}}</b>
+<span>{{.N .Container.Full}} {{.Container.Unit}}{{if .Chemical.CAS}}, CAS {{.Chemical.CAS}}{{end}}</span><span>{{.Path}}, group {{.Group.Code}}</span><span>Received {{date .Container.ReceivedOn}}{{if not .Container.ExpiresOn.IsZero}}, use until {{date .Container.ExpiresOn}}{{end}}</span><span>Opened ______________</span></div>{{end}}</div>
+{{end}}
